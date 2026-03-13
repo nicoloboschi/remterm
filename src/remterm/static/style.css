@@ -1,0 +1,171 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg: #1e1e2e;
+    --bg-surface: #181825;
+    --bg-tab: #313244;
+    --bg-tab-active: #45475a;
+    --text: #cdd6f4;
+    --text-dim: #6c7086;
+    --accent: #89b4fa;
+    --border: #313244;
+    --green: #a6e3a1;
+    --red: #f38ba8;
+}
+
+html, body {
+    height: 100%;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace;
+    overflow: hidden;
+}
+
+#app {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+/* Header / Tab bar */
+#header {
+    display: flex;
+    align-items: center;
+    background: var(--bg-surface);
+    border-bottom: 1px solid var(--border);
+    height: 40px;
+    padding: 0 12px;
+    flex-shrink: 0;
+    gap: 12px;
+}
+
+#logo {
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--accent);
+    white-space: nowrap;
+    letter-spacing: 0.5px;
+}
+
+#tabs {
+    display: flex;
+    gap: 2px;
+    overflow-x: auto;
+    flex: 1;
+    scrollbar-width: none;
+}
+
+#tabs::-webkit-scrollbar {
+    display: none;
+}
+
+.tab {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    background: var(--bg-tab);
+    border-radius: 6px 6px 0 0;
+    cursor: pointer;
+    font-size: 12px;
+    white-space: nowrap;
+    color: var(--text-dim);
+    transition: background 0.15s, color 0.15s;
+    user-select: none;
+}
+
+.tab:hover {
+    background: var(--bg-tab-active);
+    color: var(--text);
+}
+
+.tab.active {
+    background: var(--bg-tab-active);
+    color: var(--text);
+    border-bottom: 2px solid var(--accent);
+}
+
+.tab .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--green);
+    flex-shrink: 0;
+}
+
+#status {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    color: var(--text-dim);
+    white-space: nowrap;
+}
+
+#status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    transition: background 0.3s;
+}
+
+#status-dot.connected {
+    background: var(--green);
+}
+
+#status-dot.disconnected {
+    background: var(--red);
+}
+
+/* Terminal area */
+#terminal-container {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+    background: var(--bg);
+}
+
+#empty-state {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-dim);
+    gap: 8px;
+}
+
+#empty-state p {
+    font-size: 16px;
+}
+
+#empty-state .hint {
+    font-size: 13px;
+    opacity: 0.6;
+}
+
+.terminal-wrapper {
+    position: absolute;
+    inset: 0;
+    padding: 4px;
+    display: none;
+}
+
+.terminal-wrapper.active {
+    display: block;
+}
+
+/* xterm overrides */
+.xterm {
+    height: 100%;
+}
+
+.xterm-viewport {
+    scrollbar-width: thin;
+    scrollbar-color: var(--bg-tab) transparent;
+}
