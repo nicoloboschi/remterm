@@ -1,0 +1,123 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ── Logo ───────────────────────────────────────────────────────────────────── */
+.logo { font-size: 15px; font-weight: 600; color: #c9d1d9; letter-spacing: -0.3px; }
+
+/* ── Icon buttons ───────────────────────────────────────────────────────────── */
+.icon-btn {
+  background: none; border: none; color: #8b949e; cursor: pointer;
+  font-size: 16px; padding: 4px 6px; border-radius: 4px; line-height: 1;
+  transition: color 0.15s, background 0.15s;
+}
+.icon-btn:hover { color: #c9d1d9; background: #1c2128; }
+
+/* ── Status dot ─────────────────────────────────────────────────────────────── */
+.status-dot {
+  display: inline-block; width: 7px; height: 7px; border-radius: 50%;
+  background: #8b949e; flex-shrink: 0; transition: background 0.3s;
+}
+.status-dot.connected    { background: #3fb950; }
+.status-dot.disconnected { background: #f85149; }
+.status-dot.connecting   { background: #d29922; }
+.status-text { font-size: 11px; color: #8b949e; }
+
+/* ── Desktop session list ───────────────────────────────────────────────────── */
+.session-list::-webkit-scrollbar       { width: 4px; }
+.session-list::-webkit-scrollbar-track { background: transparent; }
+.session-list::-webkit-scrollbar-thumb { background: #30363d; border-radius: 2px; }
+
+.empty-state { padding: 16px; color: #8b949e; font-size: 12px; }
+
+.session-group-header {
+  padding: 6px 16px 3px;
+  font-size: 10px; font-weight: 600; color: #58a6ff;
+  text-transform: uppercase; letter-spacing: 0.5px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  opacity: 0.8;
+}
+.session-group-header:not(:first-child) { margin-top: 6px; }
+
+.session-item {
+  display: flex; align-items: center; gap: 10px; padding: 8px 16px;
+  cursor: pointer; border-left: 2px solid transparent; transition: background 0.1s;
+}
+.session-item:hover  { background: #1c2128; }
+.session-item.active { background: #1f2d3d; border-left-color: #388bfd; }
+.session-info        { min-width: 0; flex: 1; }
+
+.session-status-dot {
+  width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0;
+  background: #3fb950; transition: background 0.3s;
+}
+.session-item.busy .session-status-dot {
+  background: #d29922;
+  animation: pulse-busy 1.2s ease-in-out infinite;
+}
+@keyframes pulse-busy {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.4; }
+}
+.session-name {
+  font-size: 13px; color: #c9d1d9; font-weight: 500;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.session-path {
+  font-size: 11px; color: #58a6ff; margin-top: 2px; opacity: 0.8;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.session-preview {
+  font-family: monospace; font-size: 10px; color: #8b949e; margin-top: 4px;
+  white-space: pre; overflow: hidden; text-overflow: ellipsis;
+  max-height: 42px; opacity: 0.75; line-height: 1.4;
+}
+
+/* ── Mobile bottom sheet ────────────────────────────────────────────────────── */
+/* Session items inside the sheet get larger touch targets */
+#sheet-session-list .session-item { padding: 12px 16px; }
+#sheet-session-list .session-close { opacity: 1; }
+
+/* ── Terminal ───────────────────────────────────────────────────────────────── */
+#terminal { position: absolute; inset: 0; padding: 8px; }
+#terminal .xterm { height: 100%; }
+
+/* ── Close button on session items ─────────────────────────────────────────── */
+.session-close {
+  margin-left: auto; flex-shrink: 0;
+  background: none; border: none; color: #6e7681; cursor: pointer;
+  font-size: 14px; line-height: 1; padding: 2px 4px; border-radius: 3px;
+  opacity: 0; transition: opacity 0.1s, color 0.1s, background 0.1s;
+}
+.session-item:hover .session-close  { opacity: 1; }
+.session-close:hover { color: #f85149; background: rgba(248,81,73,0.12); }
+
+/* ── Confirmation dialog ────────────────────────────────────────────────────── */
+.confirm-overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.6);
+  display: flex; align-items: center; justify-content: center; z-index: 1000;
+}
+.confirm-overlay.hidden { display: none; }
+.confirm-dialog {
+  background: #161b22; border: 1px solid #30363d; border-radius: 8px;
+  padding: 20px 24px; min-width: 260px; max-width: 360px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+}
+.confirm-msg  { font-size: 13px; color: #c9d1d9; margin-bottom: 16px; line-height: 1.5; }
+.confirm-btns { display: flex; gap: 8px; justify-content: flex-end; }
+.confirm-btn  {
+  padding: 6px 14px; border-radius: 6px; border: 1px solid #30363d;
+  font-size: 12px; cursor: pointer; transition: background 0.15s, border-color 0.15s;
+}
+.confirm-btn-cancel { background: #21262d; color: #c9d1d9; }
+.confirm-btn-cancel:hover { background: #30363d; }
+.confirm-btn-ok     { background: #da3633; color: #fff; border-color: #da3633; }
+.confirm-btn-ok:hover { background: #b91c1a; border-color: #b91c1a; }
+
+/* ── Placeholder ────────────────────────────────────────────────────────────── */
+.placeholder {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  color: #8b949e; font-size: 14px; pointer-events: none;
+}
+.placeholder-inner { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.placeholder-icon  { font-size: 32px; opacity: 0.3; }
+.placeholder.hidden { display: none; }

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>remterm</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/xterm@5.3.0/css/xterm.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="h-full overflow-hidden" style="background:#0d1117;color:#c9d1d9;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:13px">
+
+  <div class="flex h-full">
+
+    <!-- ── Desktop sidebar ──────────────────── -->
+    <aside class="hidden md:flex flex-col w-64 shrink-0 border-r" style="background:#161b22;border-color:#30363d">
+      <div class="flex items-center justify-between px-4 py-3.5 border-b" style="border-color:#30363d">
+        <span class="logo">remterm</span>
+        <div class="flex gap-1">
+          <button id="new-session-btn" title="New session" class="icon-btn" style="font-size:18px">+</button>
+          <button id="refresh-btn" title="Refresh" class="icon-btn">⟳</button>
+        </div>
+      </div>
+      <div id="session-list" class="session-list flex-1 overflow-y-auto py-2">
+        <div class="empty-state">Loading sessions…</div>
+      </div>
+      <div class="flex items-center gap-2 px-4 py-2.5 border-t" style="border-color:#30363d">
+        <span id="status-dot" class="status-dot"></span>
+        <span id="status-text" class="status-text">Connecting…</span>
+      </div>
+    </aside>
+
+    <!-- ── Main content ──────────────────────── -->
+    <div class="flex flex-col flex-1 min-w-0">
+
+      <!-- Mobile top bar -->
+      <header class="md:hidden flex items-center justify-between px-4 shrink-0 border-b" style="background:#161b22;border-color:#30363d;height:48px">
+        <div class="flex items-center gap-2">
+          <span id="status-dot-m" class="status-dot"></span>
+          <span class="logo">remterm</span>
+        </div>
+        <div class="flex gap-1">
+          <button id="new-session-btn-m" title="New session" class="icon-btn" style="font-size:18px">+</button>
+          <button id="refresh-btn-m" title="Refresh" class="icon-btn">⟳</button>
+        </div>
+      </header>
+
+      <!-- Terminal -->
+      <main class="flex-1 relative overflow-hidden min-h-0" style="background:#0d1117">
+        <div id="placeholder" class="placeholder">
+          <div class="placeholder-inner">
+            <div class="placeholder-icon">⌨</div>
+            <div>Select a session to connect</div>
+          </div>
+        </div>
+        <div id="terminal"></div>
+      </main>
+
+      <!-- Mobile: bottom handle bar (always visible, tap to open sheet) -->
+      <div id="sheet-handle" class="md:hidden flex items-center gap-3 px-4 shrink-0 border-t cursor-pointer select-none" style="background:#161b22;border-color:#30363d;height:52px">
+        <span class="session-icon">❯</span>
+        <div class="flex-1 min-w-0">
+          <div id="handle-name" class="session-name">No session</div>
+          <div id="handle-path" class="session-path"></div>
+        </div>
+        <span id="handle-chevron" class="text-[#8b949e] text-lg transition-transform duration-200">⌃</span>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── Mobile: backdrop ───────────────────── -->
+  <div id="sheet-backdrop" class="md:hidden fixed inset-0 z-40 pointer-events-none" style="background:rgba(0,0,0,0.5);opacity:0;transition:opacity 0.3s"></div>
+
+  <!-- ── Mobile: bottom sheet ──────────────── -->
+  <div id="bottom-sheet" class="md:hidden fixed bottom-0 left-0 right-0 z-50 flex flex-col rounded-t-2xl border-t border-x" style="background:#161b22;border-color:#30363d;max-height:70vh;transform:translateY(100%);transition:transform 0.3s cubic-bezier(0.32,0.72,0,1)">
+    <!-- drag pill -->
+    <div id="sheet-drag-handle" class="flex justify-center pt-3 pb-2 shrink-0 cursor-grab">
+      <div class="w-10 h-1 rounded-full" style="background:#30363d"></div>
+    </div>
+    <!-- sheet header -->
+    <div class="flex items-center justify-between px-4 pb-2 shrink-0">
+      <span class="logo">Sessions</span>
+      <button id="new-session-btn-sheet" title="New session" class="icon-btn" style="font-size:18px">+</button>
+    </div>
+    <!-- session list -->
+    <div id="sheet-session-list" class="session-list overflow-y-auto flex-1 py-2 border-t" style="border-color:#30363d">
+      <div class="empty-state">Loading…</div>
+    </div>
+  </div>
+
+  <!-- ── Confirmation dialog ───────────────────── -->
+  <div id="confirm-overlay" class="confirm-overlay hidden">
+    <div class="confirm-dialog">
+      <div id="confirm-msg" class="confirm-msg"></div>
+      <div class="confirm-btns">
+        <button id="confirm-cancel" class="confirm-btn confirm-btn-cancel">Cancel</button>
+        <button id="confirm-ok"     class="confirm-btn confirm-btn-ok">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/xterm@5.3.0/lib/xterm.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xterm-addon-fit@0.8.0/lib/xterm-addon-fit.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
